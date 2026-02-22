@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إرسال - مشاركة الملفات بلمسة فنية</title>
+
+    <!-- Professional Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Outfit:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Reem+Kufi:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            /* Vibrant Professional Palette */
+            --primary: #1B3D6F;
+            --accent: #3B82C4;
+            --vibrant-1: #FF5F6D;
+            /* Vibrant Coral */
+            --vibrant-2: #FFC371;
+            /* Vibrant Yellow/Orange */
+            --vibrant-3: #4facfe;
+            /* Vibrant Blue */
+            --vibrant-4: #00f2fe;
+            /* Vibrant Cyan */
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+
+            /* Modern Spacing / Radius */
+            --radius: 32px;
+            --shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.2);
+            --easing: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: all 0.6s var(--easing);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Reem Kufi', 'Outfit', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: #0f172a;
+            position: relative;
+        }
+
+        /* --- Interactive Generative Background --- */
+        .bg-interactive {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(120px);
+            opacity: 0.8;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            transition: transform 1.5s var(--easing), background-color 3s ease-in-out;
+            will-change: transform, background-color;
+        }
+
+        .blob-1 {
+            background-color: var(--vibrant-1);
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            background-color: var(--vibrant-3);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .blob-3 {
+            background-color: var(--vibrant-2);
+            top: 30%;
+            right: 20%;
+            width: 700px;
+            height: 700px;
+            opacity: 0.6;
+        }
+
+        /* --- Arabic Typography Layer --- */
+        .arabic-art-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .arabic-char {
+            position: absolute;
+            color: white;
+            opacity: 0.15;
+            user-select: none;
+            transition: transform 2s var(--easing), opacity 1s ease;
+            will-change: transform;
+        }
+
+        /* Grainy Overlay */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 32px 80px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-name {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: white;
+            line-height: 0.9;
+        }
+
+        .brand-name span {
+            font-size: 11px;
+            font-family: 'Reem Kufi', sans-serif;
+            font-weight: 400;
+            color: var(--vibrant-4);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 48px;
+        }
+
+        .nav-items a {
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .nav-items a:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .btn-auth {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .btn-auth a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary) !important;
+            padding: 10px 28px;
+            border-radius: 14px;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- Layout: RTL Flow --- */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: flex-start;
+            /* Correct for RTL when card should be on "the logical right" (which is physical left in RTL if we want the same physical spot, but usually on the right side of the screen is desired physically) */
+            align-items: center;
+            padding: 0 80px 80px 120px;
+            /* Adjusted padding for RTL physical right side */
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Physically shifting card to the right side of screen in RTL mode */
+        main {
+            justify-content: flex-start;
+            /* in RTL, flex-start is the physical right */
+        }
+
+        /* --- Premium Transfer Card --- */
+        .card-wrapper {
+            perspective: 2000px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            width: 440px;
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) rotateY(2deg);
+            /* Swapped rotation for RTL */
+        }
+
+        .card.dragging {
+            transform: scale(1.05) translateY(-5px);
+            border: 2px dashed var(--accent);
+        }
+
+        /* Drop Area */
+        .premium-drop {
+            background: rgba(15, 23, 42, 0.03);
+            border: 1.5px dashed rgba(15, 23, 42, 0.1);
+            border-radius: 20px;
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .premium-drop:hover {
+            background: rgba(15, 23, 42, 0.05);
+            border-color: var(--accent);
+        }
+
+        .icon-circle {
+            width: 56px;
+            height: 56px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .drop-hint {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 16px;
+            line-height: 1.6;
+            font-family: 'Reem Kufi', sans-serif;
+        }
+
+        .drop-hint span {
+            color: var(--text-muted);
+            font-size: 13px;
+            display: block;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        /* File List Glass */
+        .file-list-premium {
+            max-height: 140px;
+            overflow-y: auto;
+            border-radius: 12px;
+            padding-left: 4px;
+        }
+
+        .file-item {
+            background: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.5s var(--easing);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .file-info h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* --- Floating Labels --- */
+        .input-box {
+            position: relative;
+        }
+
+        .input-box input,
+        .input-box textarea {
+            width: 100%;
+            padding: 12px 0;
+            font-size: 15px;
+            color: var(--text-main);
+            border: none;
+            border-bottom: 1.5px solid rgba(15, 23, 42, 0.1);
+            background: transparent;
+            outline: none;
+            font-family: 'Reem Kufi', sans-serif;
+            transition: var(--transition);
+        }
+
+        .input-box label {
+            position: absolute;
+            right: 0;
+            /* Changed for RTL */
+            top: 12px;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: var(--transition);
+            font-size: 15px;
+            font-family: 'Reem Kufi', sans-serif;
+        }
+
+        .input-box input:focus~label,
+        .input-box input:not(:placeholder-shown)~label,
+        .input-box textarea:focus~label,
+        .input-box textarea:not(:placeholder-shown)~label {
+            top: -12px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0px;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus {
+            border-bottom-color: var(--primary);
+        }
+
+        /* --- Action Button --- */
+        .btn-transfer-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 15px 30px rgba(27, 61, 111, 0.3);
+        }
+
+        .btn-transfer-main:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            opacity: 0.5;
+            box-shadow: none;
+        }
+
+        .btn-transfer-main:not(:disabled):hover {
+            transform: translateY(-5px);
+            background: #152F56;
+            box-shadow: 0 20px 40px rgba(27, 61, 111, 0.4);
+        }
+
+        /* --- Progress State --- */
+        .hidden {
+            display: none !important;
+        }
+
+        .loading-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 480px;
+            text-align: center;
+            gap: 32px;
+        }
+
+        .progress-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+        }
+
+        .percent-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 32px 40px;
+            }
+
+            main {
+                padding: 40px;
+                justify-content: center;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 440px;
+            }
+
+            .nav-items {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-interactive">
+        <div class="blob blob-1" id="blob1"></div>
+        <div class="blob blob-2" id="blob2"></div>
+        <div class="blob blob-3" id="blob3"></div>
+    </div>
+
+    <div class="arabic-art-layer" id="arabicArt"></div>
+
+    <div class="grain"></div>
+
+    <nav>
+        <div class="brand">
+            <div class="brand-logo">
+                <i data-lucide="send"></i>
+            </div>
+            <div class="brand-name">
+                إرسال
+                <span>نقل تطلعاتك بأمان</span>
+            </div>
+        </div>
+        <div class="nav-items" style="gap: 32px;">
+            <a href="#">الرئيسية</a>
+            <a href="#">المنتجات</a>
+            <a href="#">عن الشركة</a>
+            <a href="#">اتصل بنا</a>
+        </div>
+        <div class="btn-auth">
+            <a href="#">تسجيل الدخول</a>
+            <a href="#" class="btn-primary">إنشاء حساب</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="card-wrapper" id="dropArea">
+            <div class="card" id="transferCard">
+                <!-- Idle Area -->
+                <div id="idleState">
+                    <div class="premium-drop" id="fileTrigger">
+                        <div class="icon-circle">
+                            <i data-lucide="upload-cloud"></i>
+                        </div>
+                        <div class="drop-hint">
+                            انقر أو اسحب الملفات هنا
+                            <span>الحد الأقصى 2 جيجابايت</span>
+                        </div>
+                        <input type="file" id="fileManager" multiple style="display: none;">
+                    </div>
+
+                    <div id="fileListArea" class="file-list-premium"></div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+                        <div class="input-box">
+                            <input type="email" id="toEmail" placeholder=" " required>
+                            <label>إرسال إلى</label>
+                        </div>
+                        <div class="input-box">
+                            <input type="email" id="fromEmail" placeholder=" " required>
+                            <label>بريدك الإلكتروني</label>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" id="subject" placeholder=" ">
+                            <label>عنوان الرسالة (اختياري)</label>
+                        </div>
+                        <div class="input-box">
+                            <textarea id="message" placeholder=" " style="height: 60px;"></textarea>
+                            <label>الرسالة</label>
+                        </div>
+                    </div>
+
+                    <button class="btn-transfer-main" id="startBtn" disabled>
+                        <span>إرسال الملفات</span>
+                        <i data-lucide="rocket" size="20" style="transform: scaleX(-1);"></i>
+                    </button>
+                </div>
+
+                <!-- Simulation Progress -->
+                <div id="progressState" class="loading-wrap hidden">
+                    <div class="progress-container">
+                        <svg class="progress-svg" width="180" height="180">
+                            <circle style="fill:none; stroke:rgba(0,0,0,0.05); stroke-width:10" cx="90" cy="90" r="70">
+                            </circle>
+                            <circle id="circleProgress" class="progress-bar" cx="90" cy="90" r="70"
+                                transform="rotate(-90 90 90)"></circle>
+                        </svg>
+                        <div id="percentText" class="percent-text">0%</div>
+                    </div>
+                    <div>
+                        <h2
+                            style="font-family: 'Reem Kufi'; font-size: 24px; color: var(--primary); margin-bottom: 8px;">
+                            جاري التحضير...</h2>
+                        <p style="color: var(--text-muted); font-size: 15px;">نقوم بتشفير ملفاتك وتجهيزها للنقل.</p>
+                    </div>
+                </div>
+
+                <!-- Done State -->
+                <div id="doneState" class="loading-wrap hidden">
+                    <div
+                        style="width: 100px; height: 100px; background: #ECFDF5; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                        <i data-lucide="sparkles" style="width: 48px; height: 48px; color: #10B981;"></i>
+                    </div>
+                    <div>
+                        <h2
+                            style="font-family: 'Reem Kufi'; font-size: 32px; color: var(--primary); margin-bottom: 12px; letter-spacing: -1px;">
+                            تم الإرسال بنجاح!</h2>
+                        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">تم إرسال ملفاتك
+                            بأمان.<br>يمكنك مشاركة الرابط أدناه يدوياً:</p>
+                    </div>
+                    <div style="width: 100%;" onclick="copyMock(this)">
+                        <div
+                            style="background: white; border: 2px solid #10B981; padding: 18px; border-radius: 16px; font-weight: 700; color: #10B981; cursor: pointer; text-align: center; font-size: 15px; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.1);">
+                            irsal.io/t/p-92hkla
+                        </div>
+                    </div>
+                    <button class="btn-primary"
+                        style="width: 100%; border: 2px solid var(--primary); padding: 18px; background:transparent;"
+                        onclick="location.reload()">إرسال المزيد من الملفات</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        const arabicArt = document.getElementById('arabicArt');
+        const card = document.getElementById('transferCard');
+        const fileTrigger = document.getElementById('fileTrigger');
+        const fileManager = document.getElementById('fileManager');
+        const fileListArea = document.getElementById('fileListArea');
+        const startBtn = document.getElementById('startBtn');
+        const circleProgress = document.getElementById('circleProgress');
+        const percentText = document.getElementById('percentText');
+
+        // Background Blobs
+        const blob1 = document.getElementById('blob1');
+        const blob2 = document.getElementById('blob2');
+        const blob3 = document.getElementById('blob3');
+
+        // Arabic Letters Set
+        const arabicLetters = "أبتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
+        const fonts = ["'Reem Kufi', sans-serif", "'Amiri', serif", "serif"];
+
+        function initArabicArt() {
+            for (let i = 0; i < 40; i++) {
+                const char = document.createElement('div');
+                char.className = 'arabic-char';
+                char.innerText = arabicLetters[Math.floor(Math.random() * arabicLetters.length)];
+
+                const size = Math.random() * 80 + 20;
+                const font = fonts[Math.floor(Math.random() * fonts.length)];
+
+                char.style.fontSize = `${size}px`;
+                char.style.fontFamily = font;
+                char.style.left = `${Math.random() * 100}%`;
+                char.style.top = `${Math.random() * 100}%`;
+                char.style.opacity = Math.random() * 0.2 + 0.05;
+
+                arabicArt.appendChild(char);
+                animateChar(char);
+            }
+        }
+
+        function animateChar(el) {
+            const tx = (Math.random() - 0.5) * 60;
+            const ty = (Math.random() - 0.5) * 60;
+            const tr = (Math.random() - 0.5) * 45;
+            const dur = Math.random() * 5 + 5;
+
+            el.style.transform = `translate(${tx}px, ${ty}px) rotate(${tr}deg)`;
+            setTimeout(() => animateChar(el), dur * 1000);
+        }
+
+        initArabicArt();
+
+        // Mouse Interactivity
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+
+            blob1.style.transform = `translate(${x * 120}px, ${y * 120}px)`;
+            blob2.style.transform = `translate(${x * -180}px, ${y * -180}px)`;
+            blob3.style.transform = `translate(${x * 80}px, ${y * -80}px)`;
+
+            const chars = document.querySelectorAll('.arabic-char');
+            chars.forEach((c, idx) => {
+                const depth = (idx % 3 + 1) * 20;
+                c.style.marginRight = `${x * depth}px`; /* Changed for RTL */
+                c.style.marginTop = `${y * depth}px`;
+            });
+        });
+
+        // Core App Logic
+        let stack = [];
+
+        fileTrigger.onclick = () => fileManager.click();
+        fileManager.onchange = (e) => {
+            stack = [...stack, ...Array.from(e.target.files)];
+            renderStack();
+            startBtn.disabled = stack.length === 0;
+        };
+
+        function renderStack() {
+            if (stack.length === 0) { fileListArea.innerHTML = ''; return; }
+            const totalSize = stack.reduce((a, b) => a + b.size, 0);
+            const totalMB = (totalSize / (1024 * 1024)).toFixed(1);
+
+            fileListArea.innerHTML = `
+                <div style="margin: 10px 0; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 13px; font-weight: 800; color: var(--primary); font-family: 'Reem Kufi';">تمت إضافة ${stack.length} ملفات</span>
+                    <span style="font-size: 11px; background: #FDE68A; color: #92400E; padding: 2px 10px; border-radius: 20px; font-weight: 700;">${totalMB} ميجابايت</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    ${stack.map(f => `
+                        <div class="file-item">
+                            <div class="file-info" style="display: flex; align-items: center; gap: 12px;">
+                                <i data-lucide="file-check" size="16" style="color: var(--accent);"></i>
+                                <div>
+                                    <h4>${f.name}</h4>
+                                    <p style="font-size:10px; color:var(--text-muted)">${(f.size / (1024 * 1024)).toFixed(2)} ميجابايت</p>
+                                </div>
+                            </div>
+                            <i data-lucide="trash-2" size="14" style="cursor: pointer; opacity: 0.3;" onclick="removeItem('${f.name}')"></i>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function removeItem(name) {
+            stack = stack.filter(f => f.name !== name);
+            renderStack();
+            startBtn.disabled = stack.length === 0;
+        }
+
+        startBtn.onclick = () => {
+            document.getElementById('idleState').classList.add('hidden');
+            document.getElementById('progressState').classList.remove('hidden');
+
+            let val = 0;
+            const timer = setInterval(() => {
+                val += Math.random() * 5;
+                if (val >= 100) {
+                    val = 100;
+                    clearInterval(timer);
+                    setTimeout(() => {
+                        document.getElementById('progressState').classList.add('hidden');
+                        document.getElementById('doneState').classList.remove('hidden');
+                        lucide.createIcons();
+                    }, 500);
+                }
+                const offset = 440 - (val / 100) * 440;
+                circleProgress.style.strokeDashoffset = offset;
+                percentText.innerText = Math.floor(val) + '%';
+            }, 100);
+        };
+
+        function copyMock(el) {
+            const inner = el.querySelector('div');
+            const original = inner.innerText;
+            navigator.clipboard.writeText(original);
+            inner.innerText = 'تم نسخ الرابط!';
+            setTimeout(() => inner.innerText = original, 2000);
+        }
+    </script>
+</body>
+
+</html>
